@@ -17,13 +17,19 @@ function renderApp(path = '/') {
 }
 
 describe('App smoke test', () => {
+  it('offers Nissekviss on the home page without importing it', async () => {
+    renderApp();
+    await userEvent.setup().click(screen.getByRole('link', { name: 'Spill: Nissekviss' }));
+    expect(screen.getByRole('heading', { name: /Nissekviss/ })).toBeInTheDocument();
+  });
+
   it.each(['neon', 'christmas'])('plays turn-based (%s): wrong answer passes, the next team steals for half', async (mode) => {
     localStorage.setItem(THEME_KEY, mode);
     const user = userEvent.setup();
     renderApp();
 
     expect(screen.getByText('Eksempelbrett')).toBeInTheDocument();
-    await user.click(screen.getByRole('link', { name: /spill/i }));
+    await user.click(screen.getByRole('link', { name: 'Spill: Eksempelbrett' }));
 
     await user.clear(screen.getByLabelText('Lagnavn 1'));
     await user.type(screen.getByLabelText('Lagnavn 1'), 'Rød');
@@ -112,7 +118,7 @@ describe('App smoke test', () => {
     const user = userEvent.setup();
     renderApp();
     expect(screen.queryByRole('link', { name: /fasit/i })).not.toBeInTheDocument();
-    await user.click(screen.getByRole('link', { name: /spill/i }));
+    await user.click(screen.getByRole('link', { name: 'Spill: Eksempelbrett' }));
     expect(screen.getByRole('button', { name: /start spill/i })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /fasit/i })).not.toBeInTheDocument();
   });
@@ -120,7 +126,7 @@ describe('App smoke test', () => {
   it('lets the host undo with Ctrl+Z and uses safe shortcuts', async () => {
     const user = userEvent.setup();
     renderApp();
-    await user.click(screen.getByRole('link', { name: /spill/i }));
+    await user.click(screen.getByRole('link', { name: 'Spill: Eksempelbrett' }));
     await user.click(screen.getByRole('button', { name: /start spill/i }));
     await user.click(screen.getByRole('button', { name: 'Norsk geografi, 100' }));
     expect(screen.getByText('Lag 1 svarer')).toBeInTheDocument();

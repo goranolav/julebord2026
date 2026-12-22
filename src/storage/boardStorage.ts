@@ -1,3 +1,4 @@
+import nissekviss from '../../nissekviss.json';
 import { createSampleBoard } from '../data/sampleBoard';
 import { cloneBoardWithNewIds, DEFAULT_TIMER_SECONDS } from '../game/boardUtils';
 import type { Board, Category, Clue, GameState } from '../types/game';
@@ -7,6 +8,8 @@ import { safeGetItem, safeRemoveItem, safeSetItem } from './safeStorage';
 export const BOARDS_KEY = 'jeopardy.boards.v1';
 export const GAME_KEY = 'jeopardy.game.v1';
 export const EXPORT_VERSION = 1;
+
+const NISSEKVISS_SEEDED_KEY = 'jeopardy.nissekviss.seeded.v1';
 
 function safeParse(text: string | null): unknown {
   if (!text) return null;
@@ -19,21 +22,33 @@ function safeParse(text: string | null): unknown {
 
 // ---------- Boards ----------
 
-/** Loads boards from localStorage. Seeds a sample board the very first time. */
+/** Adds Nissekviss once, including for browsers with an existing board library. */
 export function loadBoards(): Board[] {
   const raw = safeGetItem(BOARDS_KEY);
-  if (raw === null) {
-    const seeded = [createSampleBoard()];
-    saveBoards(seeded);
-    return seeded;
-  }
-  const parsed = safeParse(raw);
+  const parsed = raw === null ? [createSampleBoard()] : safeParse(raw);
   if (!Array.isArray(parsed)) return [];
-  return parsed.map(toBoard).filter((b): b is Board => b !== null);
+  const boards = parsed.map(toBoard).filter((b): b is Board => b !== null);
+
+  if (safeGetItem(NISSEKVISS_SEEDED_KEY) !== 'true') {
+    const defaultBoard = toBoard(nissekviss.boards[0]);
+    if (defaultBoard) {
+      // Manual imports have new IDs, so also recognize the original board name.
+      if (boards.some((board) => board.id === defaultBoard.id || board.name === defaultBoard.name)) {
+        safeSetItem(NISSEKVISS_SEEDED_KEY, 'true');
+      } else {
+        boards.unshift(defaultBoard);
+        if (saveBoards(boards)) safeSetItem(NISSEKVISS_SEEDED_KEY, 'true');
+        return boards;
+      }
+    }
+  }
+
+  if (raw === null) saveBoards(boards);
+  return boards;
 }
 
-export function saveBoards(boards: Board[]): void {
-  safeSetItem(BOARDS_KEY, JSON.stringify(boards));
+export function saveBoards(boards: Board[]): boolean {
+  return safeSetItem(BOARDS_KEY, JSON.stringify(boards));
 }
 
 export function getBoard(id: string): Board | undefined {

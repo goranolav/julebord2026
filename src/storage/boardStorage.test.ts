@@ -15,14 +15,30 @@ import {
 } from './boardStorage';
 
 describe('boardStorage', () => {
-  it('seeds a valid sample board on first load', () => {
+  it('seeds Nissekviss and the sample board on first load', () => {
     const boards = loadBoards();
-    expect(boards).toHaveLength(1);
+    expect(boards.map((board) => board.name)).toEqual(['Nissekviss', 'Eksempelbrett']);
     expect(validateBoard(boards[0])).toEqual([]);
-    expect(localStorage.getItem(BOARDS_KEY)).not.toBeNull();
+    expect(loadBoards()).toEqual(boards);
+  });
+
+  it('adds Nissekviss to an existing library without changing saved boards', () => {
+    const board = createSampleBoard();
+    saveBoards([board]);
+    const boards = loadBoards();
+    expect(boards[0].name).toBe('Nissekviss');
+    expect(boards.slice(1)).toEqual([board]);
+    expect(loadBoards()).toEqual(boards);
+  });
+
+  it('does not duplicate a manually imported Nissekviss', () => {
+    const board = { ...createSampleBoard(), name: 'Nissekviss' };
+    saveBoards([board]);
+    expect(loadBoards()).toEqual([board]);
   });
 
   it('does not re-seed when the user has deleted all boards', () => {
+    loadBoards();
     saveBoards([]);
     expect(loadBoards()).toEqual([]);
   });
@@ -30,7 +46,7 @@ describe('boardStorage', () => {
   it('round-trips boards through save and load', () => {
     const board = createSampleBoard();
     saveBoards([board]);
-    expect(loadBoards()).toEqual([board]);
+    expect(loadBoards()).toContainEqual(board);
   });
 
   it('returns an empty list for corrupt storage', () => {

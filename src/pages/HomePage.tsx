@@ -97,6 +97,7 @@ export default function HomePage() {
                   <Button
                     component={RouterLink}
                     to={`/setup/${board.id}`}
+                    aria-label={`${no.home.play}: ${board.name}`}
                     variant="contained"
                     startIcon={<PlayArrowIcon />}
                     disabled={!valid}
