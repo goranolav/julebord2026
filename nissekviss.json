@@ -43,7 +43,7 @@
               "value": 1000,
               "question": "Hva heter Draculas vegetarianske fetter?",
               "answer": "Ruccola",
-              "imageUrl": "https://static.wikia.nocookie.net/sonypicturesanimation/images/4/4e/Profile_-_Dracula.png/revision/latest?cb=20240130005016"
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f9db.svg"
             }
           ]
         },
@@ -55,19 +55,22 @@
               "id": "julekalendere-200",
               "value": 200,
               "question": "Hva heter tøffelen som bor hos skomaker Andersen i Jul i Skomakergata?",
-              "answer": "Tøfflus"
+              "answer": "Tøfflus",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f45f.svg"
             },
             {
               "id": "julekalendere-400",
               "value": 400,
               "question": "Hva heter jenta som finner veien til nisselandsbyen i NRKs Snøfall?",
-              "answer": "Selma"
+              "answer": "Selma",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/2744.svg"
             },
             {
               "id": "julekalendere-600",
               "value": 600,
               "question": "Hva heter den unge blånissejenta som er hovedpersonen i Jul i Blåfjell?",
-              "answer": "Turte"
+              "answer": "Turte",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f9e2.svg"
             },
             {
               "id": "julekalendere-800",
@@ -80,7 +83,8 @@
               "id": "julekalendere-1000",
               "value": 1000,
               "question": "Hvilken norsk trio spilte nissene i den norske versjonen av The Julekalender fra 1994?",
-              "answer": "Travellin’ Strawberries"
+              "answer": "Travellin’ Strawberries",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f9dd.svg"
             }
           ]
         },
@@ -92,7 +96,8 @@
               "id": "filmserier-200",
               "value": 200,
               "question": "Hva heter trollmannsskolen Harry Potter går på?",
-              "answer": "Galtvort (godta Hogwarts)"
+              "answer": "Galtvort (godta Hogwarts)",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1fa84.svg"
             },
             {
               "id": "filmserier-400",
@@ -105,7 +110,8 @@
               "id": "filmserier-600",
               "value": 600,
               "question": "Hvilken fiktiv bokser møter Rocky Balboa i ringen i Rocky IV?",
-              "answer": "Ivan Drago"
+              "answer": "Ivan Drago",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f94a.svg"
             },
             {
               "id": "filmserier-800",
@@ -118,7 +124,8 @@
               "id": "filmserier-1000",
               "value": 1000,
               "question": "Hva heter den hemmelige etterretningsorganisasjonen som Ethan Hunt jobber for i Mission: Impossible-filmene?",
-              "answer": "Impossible Missions Force (godta IMF)"
+              "answer": "Impossible Missions Force (godta IMF)",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f575.svg"
             }
           ]
         },
@@ -137,25 +144,29 @@
               "id": "syv-slag-400",
               "value": 400,
               "question": "Hvilke sju farger regner man tradisjonelt med i regnbuen?",
-              "answer": "Rød, oransje, gul, grønn, blå, indigo og fiolett"
+              "answer": "Rød, oransje, gul, grønn, blå, indigo og fiolett",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f326.svg"
             },
             {
               "id": "syv-slag-600",
               "value": 600,
               "question": "Hva er de sju dødssyndene?",
-              "answer": "Hovmod, grådighet, begjær, misunnelse, fråtsing, vrede og latskap (godta vanlige synonymer)"
+              "answer": "Hovmod, grådighet, begjær, misunnelse, fråtsing, vrede og latskap (godta vanlige synonymer)",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f47f.svg"
             },
             {
               "id": "syv-slag-800",
               "value": 800,
               "question": "Hvilke sju land er med i G7?",
-              "answer": "Canada, Frankrike, Italia, Japan, Storbritannia, Tyskland og USA"
+              "answer": "Canada, Frankrike, Italia, Japan, Storbritannia, Tyskland og USA",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f310.svg"
             },
             {
               "id": "syv-slag-1000",
               "value": 1000,
               "question": "Hvilke sju land grenser til Ungarn?",
-              "answer": "Østerrike, Slovakia, Ukraina, Romania, Serbia, Kroatia og Slovenia"
+              "answer": "Østerrike, Slovakia, Ukraina, Romania, Serbia, Kroatia og Slovenia",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f9ed.svg"
             }
           ]
         },
@@ -167,13 +178,15 @@
               "id": "2026-200",
               "value": 200,
               "question": "Hvilken stor øy ville Donald Trump at USA skulle overta, en sak som skapte stor debatt i 2026?",
-              "answer": "Grønland"
+              "answer": "Grønland",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f9ca.svg"
             },
             {
               "id": "2026-400",
               "value": 400,
               "question": "Hvilken norsk film av Joachim Trier vant Oscar for beste internasjonale film i mars 2026?",
-              "answer": "Affeksjonsverdi (godta Sentimental Value)"
+              "answer": "Affeksjonsverdi (godta Sentimental Value)",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f3ac.svg"
             },
             {
               "id": "2026-600",
@@ -186,7 +199,8 @@
               "id": "2026-800",
               "value": 800,
               "question": "Da kronprins Haakon overtok tronen i august 2026, hvilket nummer fikk han i kongerekka?",
-              "answer": "VIII (8) – kong Haakon den åttende"
+              "answer": "VIII (8) – kong Haakon den åttende",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f451.svg"
             },
             {
               "id": "2026-1000",

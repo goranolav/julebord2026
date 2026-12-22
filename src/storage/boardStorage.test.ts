@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import nissekviss from '../../nissekviss.json';
 import { createEmptyBoard, validateBoard } from '../game/boardUtils';
 import { createSampleBoard } from '../data/sampleBoard';
 import { createGame } from '../game/gameReducer';
@@ -19,6 +20,9 @@ describe('boardStorage', () => {
     const boards = loadBoards();
     expect(boards.map((board) => board.name)).toEqual(['Nissekviss', 'Eksempelbrett']);
     expect(validateBoard(boards[0])).toEqual([]);
+    const clues = boards[0].categories.flatMap((category) => category.clues);
+    expect(clues).toHaveLength(25);
+    expect(clues.filter((clue) => clue.imageUrl)).toHaveLength(25);
     expect(loadBoards()).toEqual(boards);
   });
 
@@ -41,6 +45,30 @@ describe('boardStorage', () => {
     loadBoards();
     saveBoards([]);
     expect(loadBoards()).toEqual([]);
+  });
+
+  it('updates images once on an older imported Nissekviss and preserves edits', () => {
+    const [board] = parseBoardsJson(JSON.stringify(nissekviss));
+    const dracula = board.categories[0].clues[4];
+    const clue = board.categories[1].clues[0];
+    const customClue = board.categories[1].clues[1];
+    dracula.imageUrl = 'https://static.wikia.nocookie.net/sonypicturesanimation/images/4/4e/Profile_-_Dracula.png/revision/latest?cb=20240130005016';
+    delete clue.imageUrl;
+    clue.answer = 'Tilpasset fasit';
+    customClue.imageUrl = 'https://example.com/custom.jpg';
+    saveBoards([board]);
+
+    const updated = loadBoards().find(({ id }) => id === board.id)!;
+    expect(updated.categories[0].clues[4].imageUrl).toBe(nissekviss.boards[0].categories[0].clues[4].imageUrl);
+    expect(updated.categories[1].clues[0]).toMatchObject({
+      answer: 'Tilpasset fasit',
+      imageUrl: nissekviss.boards[0].categories[1].clues[0].imageUrl,
+    });
+    expect(updated.categories[1].clues[1].imageUrl).toBe(customClue.imageUrl);
+
+    delete updated.categories[1].clues[0].imageUrl;
+    saveBoards([updated]);
+    expect(loadBoards()).toEqual([updated]);
   });
 
   it('round-trips boards through save and load', () => {

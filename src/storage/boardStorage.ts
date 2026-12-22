@@ -10,6 +10,9 @@ export const GAME_KEY = 'jeopardy.game.v1';
 export const EXPORT_VERSION = 1;
 
 const NISSEKVISS_SEEDED_KEY = 'jeopardy.nissekviss.seeded.v1';
+const NISSEKVISS_IMAGES_KEY = 'jeopardy.nissekviss.images.v1';
+const OLD_DRACULA_IMAGE =
+  'https://static.wikia.nocookie.net/sonypicturesanimation/images/4/4e/Profile_-_Dracula.png/revision/latest?cb=20240130005016';
 
 function safeParse(text: string | null): unknown {
   if (!text) return null;
@@ -28,22 +31,38 @@ export function loadBoards(): Board[] {
   const parsed = raw === null ? [createSampleBoard()] : safeParse(raw);
   if (!Array.isArray(parsed)) return [];
   const boards = parsed.map(toBoard).filter((b): b is Board => b !== null);
+  const defaultBoard = toBoard(nissekviss.boards[0]);
+  if (!defaultBoard) {
+    if (raw === null) saveBoards(boards);
+    return boards;
+  }
 
-  if (safeGetItem(NISSEKVISS_SEEDED_KEY) !== 'true') {
-    const defaultBoard = toBoard(nissekviss.boards[0]);
-    if (defaultBoard) {
-      // Manual imports have new IDs, so also recognize the original board name.
-      if (boards.some((board) => board.id === defaultBoard.id || board.name === defaultBoard.name)) {
-        safeSetItem(NISSEKVISS_SEEDED_KEY, 'true');
-      } else {
-        boards.unshift(defaultBoard);
-        if (saveBoards(boards)) safeSetItem(NISSEKVISS_SEEDED_KEY, 'true');
-        return boards;
+  // Manual imports have new IDs, so also recognize the original board name.
+  const isNissekviss = (board: Board) => board.id === defaultBoard.id || board.name === defaultBoard.name;
+  const needsSeed = safeGetItem(NISSEKVISS_SEEDED_KEY) !== 'true';
+  const needsImages = safeGetItem(NISSEKVISS_IMAGES_KEY) !== 'true';
+  const addBoard = needsSeed && !boards.some(isNissekviss);
+  if (addBoard) boards.unshift(defaultBoard);
+
+  let imagesChanged = false;
+  if (needsImages && !addBoard) {
+    const defaultClues = defaultBoard.categories.flatMap((category) => category.clues);
+    for (const board of boards.filter(isNissekviss)) {
+      for (const clue of board.categories.flatMap((category) => category.clues)) {
+        const original = defaultClues.find((candidate) => candidate.question === clue.question);
+        const usesOldDraculaImage =
+          original?.id === 'fdb8b156-28b7-4258-9aab-8706aff80384' && clue.imageUrl === OLD_DRACULA_IMAGE;
+        if (original?.imageUrl && (!clue.imageUrl || usesOldDraculaImage)) {
+          clue.imageUrl = original.imageUrl;
+          imagesChanged = true;
+        }
       }
     }
   }
 
-  if (raw === null) saveBoards(boards);
+  if ((raw === null || addBoard || imagesChanged) && !saveBoards(boards)) return boards;
+  if (needsSeed) safeSetItem(NISSEKVISS_SEEDED_KEY, 'true');
+  if (needsImages) safeSetItem(NISSEKVISS_IMAGES_KEY, 'true');
   return boards;
 }
 
