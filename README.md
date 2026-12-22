@@ -9,6 +9,20 @@ Appen lar deg:
 - Importere og eksportere brett som JSON
 - Fortsette pagaende spill etter refresh (lagres lokalt i nettleseren)
 
+## 🚀 Rask Start
+
+**Nye brukere?** Start her:
+
+- **[QUICK_START.md](./QUICK_START.md)** – 5 min rask guide
+- **[BRUKERVEILEDNING.md](./BRUKERVEILEDNING.md)** – Full brukerveiledning med alle funksjoner
+- **[AI_INSTRUKSJON_FOR_QUIZ_GENERERING.md](./AI_INSTRUKSJON_FOR_QUIZ_GENERERING.md)** – Bruk AI til å generere nye quiz
+- **[AI_PROMPT_TEMPLATE.md](./AI_PROMPT_TEMPLATE.md)** – Ferdig prompt-mal for AI
+- **[mal-jeopardy-brett.json](./mal-jeopardy-brett.json)** – JSON-mal du kan redigere og importere
+
+**📄 PDF-Versjon:**
+- **[PDF_GENERERING.md](./PDF_GENERERING.md)** – Lag PDF av brukerveiledningen (3 steg!)
+- Kjør `node md-to-pdf.mjs BRUKERVEILEDNING.md` → Åpne HTML i nettleser → Print som PDF
+
 ## Teknologistack
 
 - React 19
@@ -145,6 +159,15 @@ For dette repoet blir URL-en normalt:
 ```text
 https://goranolav.github.io/julebord2026/
 ```
+
+## Brukerveiledninger
+
+For sluttbrukere og administratorer:
+
+- **[QUICK_START.md](./QUICK_START.md)** – Rask start (5 min lesing)
+- **[BRUKERVEILEDNING.md](./BRUKERVEILEDNING.md)** – Full brukerveiledning
+- **[AI_INSTRUKSJON_FOR_QUIZ_GENERERING.md](./AI_INSTRUKSJON_FOR_QUIZ_GENERERING.md)** – Bruk AI for å generere quiz
+- **[mal-jeopardy-brett.json](./mal-jeopardy-brett.json)** – JSON-mal for egne brett
 
 ## Lisens
 

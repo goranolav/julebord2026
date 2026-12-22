@@ -1,4 +1,26 @@
 node_modules
 dist
 *.local
-.vite
+
+# Brukerveiledninger og dokumentasjon
+QUICK_START.md
+BRUKERVEILEDNING.md
+AI_INSTRUKSJON_FOR_QUIZ_GENERERING.md
+AI_PROMPT_TEMPLATE.md
+DOKUMENTASJON.md
+PDF_GENERERING.md
+mal-jeopardy-brett.json
+index-dokumentasjon.html
+
+# Genererte HTML og PDF filer
+BRUKERVEILEDNING.html
+QUICK_START.html
+AI_INSTRUKSJON_FOR_QUIZ_GENERERING.html
+AI_PROMPT_TEMPLATE.html
+DOKUMENTASJON.html
+*.pdf
+
+# Genererings-scripts (kun lokal bruk)
+md-to-pdf.mjs
+md-to-pdf.js
+generer-html.bat

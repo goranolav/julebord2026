@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "boards": [
+    {
+      "id": "nissekviss",
+      "name": "Nissekviss",
+      "timerSeconds": 30,
+      "categories": [
+        {
+          "id": "4404915d-2dc3-46a0-9832-03237b910bf9",
+          "title": "Pappavitser",
+          "clues": [
+            {
+              "id": "d5122e74-75c2-4921-b63d-d99e7f61fd5e",
+              "value": 200,
+              "question": "Hvorfor satt eplet alene i mørket?",
+              "answer": "Fordi pæra hadde gått",
+              "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjta5fzOxC-HR1FzFuXB-EJwmzBOqDogIVEWXjnYXtTw&s=10"
+            },
+            {
+              "id": "4976f802-87ba-4a2a-bec3-22c5c21ff246",
+              "value": 400,
+              "question": "Hvordan lager man øst-europeisk mat?",
+              "answer": "Man følger oppskriften slavisk",
+              "imageUrl": "https://www.forsvaret.no/forstegangstjeneste/tjenesteguiden/administrasjon/_/image/de515b86-b131-4f3d-940f-113b9167f76b:5b8bd4b4a5f30176d5facc18b88a3d43fc7f8870/block-1024-682/_P3A9665.jpg?quality=70"
+            },
+            {
+              "id": "eacf2eae-bf92-44c0-9b3e-c28bb21ea9e6",
+              "value": 600,
+              "question": "Hvor mange indianere er det plass til i et tre?",
+              "answer": "En hel stamme",
+              "imageUrl": "https://www.meisterdrucke.no/kunstwerke/1260px/Captain%20Seth%20Eastman%20-%20Indians%20in%20Council%201853%20%20-%20%28MeisterDrucke-172074%29.jpg"
+            },
+            {
+              "id": "bbf5ead9-3670-43ef-a7e2-dd151d4445cc",
+              "value": 800,
+              "question": "Hva er det motsatte av en klagemur?",
+              "answer": "En le-vegg",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Western_wall_jerusalem_night.jpg?utm_source=no.wikipedia.org&utm_campaign=index&utm_content=original"
+            },
+            {
+              "id": "fdb8b156-28b7-4258-9aab-8706aff80384",
+              "value": 1000,
+              "question": "Hva heter Draculas vegetarianske fetter?",
+              "answer": "Ruccola",
+              "imageUrl": "https://static.wikia.nocookie.net/sonypicturesanimation/images/4/4e/Profile_-_Dracula.png/revision/latest?cb=20240130005016"
+            }
+          ]
+        },
+        {
+          "id": "norske-julekalendere",
+          "title": "Norske julekalendere",
+          "clues": [
+            {
+              "id": "julekalendere-200",
+              "value": 200,
+              "question": "Hva heter tøffelen som bor hos skomaker Andersen i Jul i Skomakergata?",
+              "answer": "Tøfflus"
+            },
+            {
+              "id": "julekalendere-400",
+              "value": 400,
+              "question": "Hva heter jenta som finner veien til nisselandsbyen i NRKs Snøfall?",
+              "answer": "Selma"
+            },
+            {
+              "id": "julekalendere-600",
+              "value": 600,
+              "question": "Hva heter den unge blånissejenta som er hovedpersonen i Jul i Blåfjell?",
+              "answer": "Turte"
+            },
+            {
+              "id": "julekalendere-800",
+              "value": 800,
+              "question": "I hvilken julekalender som hadde premiere på TV 2 i 2000, møter vi Bruspulverguttene?",
+              "answer": "Vazelina Hjulkalender",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f697.svg"
+            },
+            {
+              "id": "julekalendere-1000",
+              "value": 1000,
+              "question": "Hvilken norsk trio spilte nissene i den norske versjonen av The Julekalender fra 1994?",
+              "answer": "Travellin’ Strawberries"
+            }
+          ]
+        },
+        {
+          "id": "filmserier",
+          "title": "Filmserier",
+          "clues": [
+            {
+              "id": "filmserier-200",
+              "value": 200,
+              "question": "Hva heter trollmannsskolen Harry Potter går på?",
+              "answer": "Galtvort (godta Hogwarts)"
+            },
+            {
+              "id": "filmserier-400",
+              "value": 400,
+              "question": "Hva heter skipet Jack Sparrow er kaptein på i Pirates of the Caribbean?",
+              "answer": "Den svarte perlen (godta Black Pearl)",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/26f5.svg"
+            },
+            {
+              "id": "filmserier-600",
+              "value": 600,
+              "question": "Hvilken fiktiv bokser møter Rocky Balboa i ringen i Rocky IV?",
+              "answer": "Ivan Drago"
+            },
+            {
+              "id": "filmserier-800",
+              "value": 800,
+              "question": "Hva heter øya der den første Jurassic Park-filmen foregår?",
+              "answer": "Isla Nublar",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f334.svg"
+            },
+            {
+              "id": "filmserier-1000",
+              "value": 1000,
+              "question": "Hva heter den hemmelige etterretningsorganisasjonen som Ethan Hunt jobber for i Mission: Impossible-filmene?",
+              "answer": "Impossible Missions Force (godta IMF)"
+            }
+          ]
+        },
+        {
+          "id": "syv-slag",
+          "title": "Syv slag",
+          "clues": [
+            {
+              "id": "syv-slag-200",
+              "value": 200,
+              "question": "Hva heter de sju verdensdelene? Nord- og Sør-Amerika teller hver for seg.",
+              "answer": "Afrika, Antarktis, Asia, Europa, Nord-Amerika, Sør-Amerika og Oseania (godta Australia for Oseania)",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1f5fa.svg"
+            },
+            {
+              "id": "syv-slag-400",
+              "value": 400,
+              "question": "Hvilke sju farger regner man tradisjonelt med i regnbuen?",
+              "answer": "Rød, oransje, gul, grønn, blå, indigo og fiolett"
+            },
+            {
+              "id": "syv-slag-600",
+              "value": 600,
+              "question": "Hva er de sju dødssyndene?",
+              "answer": "Hovmod, grådighet, begjær, misunnelse, fråtsing, vrede og latskap (godta vanlige synonymer)"
+            },
+            {
+              "id": "syv-slag-800",
+              "value": 800,
+              "question": "Hvilke sju land er med i G7?",
+              "answer": "Canada, Frankrike, Italia, Japan, Storbritannia, Tyskland og USA"
+            },
+            {
+              "id": "syv-slag-1000",
+              "value": 1000,
+              "question": "Hvilke sju land grenser til Ungarn?",
+              "answer": "Østerrike, Slovakia, Ukraina, Romania, Serbia, Kroatia og Slovenia"
+            }
+          ]
+        },
+        {
+          "id": "godt-og-blandet-2026",
+          "title": "Godt og blandet 2026",
+          "clues": [
+            {
+              "id": "2026-200",
+              "value": 200,
+              "question": "Hvilken stor øy ville Donald Trump at USA skulle overta, en sak som skapte stor debatt i 2026?",
+              "answer": "Grønland"
+            },
+            {
+              "id": "2026-400",
+              "value": 400,
+              "question": "Hvilken norsk film av Joachim Trier vant Oscar for beste internasjonale film i mars 2026?",
+              "answer": "Affeksjonsverdi (godta Sentimental Value)"
+            },
+            {
+              "id": "2026-600",
+              "value": 600,
+              "question": "Hvem vant Skal vi danse i 2026?",
+              "answer": "Victoria Karlskås Andersen (godta Victoria Nadine)",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/1fa70.svg"
+            },
+            {
+              "id": "2026-800",
+              "value": 800,
+              "question": "Da kronprins Haakon overtok tronen i august 2026, hvilket nummer fikk han i kongerekka?",
+              "answer": "VIII (8) – kong Haakon den åttende"
+            },
+            {
+              "id": "2026-1000",
+              "value": 1000,
+              "question": "Hvilken norsk skøyteløper tok gull på 5000 meter under vinter-OL i Milano Cortina i 2026?",
+              "answer": "Sander Eitrem (godta Eitrem)",
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@v14.0.2/assets/svg/26f8.svg"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
